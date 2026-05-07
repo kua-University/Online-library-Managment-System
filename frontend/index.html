@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Library System | Full Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-icon">OL</div>
+        <div>
+          <p class="brand-title" data-i18n="brandTitle">Online Library</p>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Borrow smarter, read faster</p>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-section="home" data-i18n="navHome">Home</button>
+        <button class="nav-btn" data-section="books" data-i18n="navBooks">Books</button>
+        <button class="nav-btn" data-section="my-books" data-i18n="navMyBooks">My Books</button>
+        <button class="nav-btn" data-section="dashboard" data-i18n="navDashboard">Dashboard</button>
+      </nav>
+      <div class="toolbar">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Espanol</option>
+          <option value="fr">Francais</option>
+        </select>
+      </div>
+      <div id="authActions" class="auth-actions">
+        <button id="showLogin" class="ghost-btn" data-i18n="login">Login</button>
+        <button id="showRegister" class="primary-btn" data-i18n="register">Register</button>
+      </div>
+      <div id="userBadge" class="user-badge hidden"></div>
+    </header>
+
+    <main class="container">
+      <section id="home" class="section active">
+        <div class="hero">
+          <div class="hero-copy panel">
+            <p class="eyebrow" data-i18n="heroEyebrow">Modern Digital Library Platform</p>
+            <h1 data-i18n="heroTitle">Smart library experience for global users</h1>
+            <p data-i18n="heroDesc">
+              Explore catalog, register members, borrow and return books, and monitor activity from one clean
+              interface.
+            </p>
+            <div class="search-row">
+              <input id="heroSearch" data-i18n-placeholder="heroSearch" placeholder="Search by title, author, or category..." />
+              <button id="heroSearchBtn" class="primary-btn" data-i18n="searchBooks">Search Books</button>
+            </div>
+            <div class="hero-highlights">
+              <span data-i18n="highlightFastSearch">Fast Search</span>
+              <span data-i18n="highlightAuth">Auth + Access</span>
+              <span data-i18n="highlightBorrow">Borrow Flow</span>
+              <span data-i18n="highlightDashboard">Live Dashboard</span>
+            </div>
+          </div>
+          <div class="panel side-panel">
+            <h3 data-i18n="adminOverview">Admin Overview</h3>
+            <div id="adminSummary" class="stats-grid compact"></div>
+            <p class="muted" data-i18n="adminSource">Pulled from backend: /api/admin/summary</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="books" class="section">
+        <div class="section-top panel">
+          <div>
+            <h2 data-i18n="searchBooks">Search Books</h2>
+            <p class="muted" data-i18n="searchBooksDesc">Discover available titles and borrow instantly.</p>
+          </div>
+          <input id="bookSearch" data-i18n-placeholder="bookSearch" placeholder="Type to filter by title, author or category..." />
+        </div>
+        <div id="bookList" class="book-list"></div>
+      </section>
+
+      <section id="my-books" class="section">
+        <div class="section-top panel">
+          <div>
+            <h2 data-i18n="myBorrowedBooks">My Borrowed Books</h2>
+            <p class="muted" data-i18n="myBorrowedDesc">Manage currently borrowed books and return when done.</p>
+          </div>
+        </div>
+        <div id="myBookList" class="book-list"></div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="section-top panel">
+          <div>
+            <h2 data-i18n="userDashboard">User Dashboard</h2>
+            <p class="muted" data-i18n="dashboardDesc">Live reading stats and recent transaction history.</p>
+          </div>
+        </div>
+        <div id="stats" class="stats-grid"></div>
+        <div class="panel history-panel">
+          <h3 data-i18n="recentHistory">Recent History</h3>
+          <div id="historyTable"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-content">
+        <h3 data-i18n="login">Login</h3>
+        <p class="muted" data-i18n="loginSubtext">Welcome back. Please login to your account.</p>
+        <input id="loginEmail" type="email" data-i18n-placeholder="email" placeholder="Email" />
+        <input id="loginPassword" type="password" data-i18n-placeholder="password" placeholder="Password" />
+        <button id="loginBtn" class="primary-btn" data-i18n="login">Login</button>
+        <button class="ghost-btn close-modal" data-i18n="close">Close</button>
+      </div>
+    </div>
+
+    <div id="registerModal" class="modal hidden">
+      <div class="modal-content">
+        <h3 data-i18n="createAccount">Create Account</h3>
+        <p class="muted" data-i18n="registerSubtext">Register to start borrowing books.</p>
+        <input id="regName" data-i18n-placeholder="fullName" placeholder="Full Name" />
+        <input id="regEmail" type="email" data-i18n-placeholder="email" placeholder="Email" />
+        <input id="regPassword" type="password" data-i18n-placeholder="password" placeholder="Password" />
+        <button id="registerBtn" class="primary-btn" data-i18n="register">Register</button>
+        <button class="ghost-btn close-modal" data-i18n="close">Close</button>
+      </div>
+    </div>
+
+    <p id="message" class="message"></p>
+    <script src="./app.js"></script>
+  </body>
+</html>
